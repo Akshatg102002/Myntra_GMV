@@ -5,7 +5,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Bani Myntra Sales & GMV Dashboard</title>
-    <link rel="icon" type="image/png" href="//baniwomen.com/cdn/shop/files/baniwomen-icon.png?crop=center&height=32&v=1706881484&width=32">
+    <link rel="icon" type="image/png"
+        href="//baniwomen.com/cdn/shop/files/baniwomen-icon.png?crop=center&height=32&v=1706881484&width=32">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
@@ -17,22 +18,70 @@
             background-color: #f0f2f5;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
         }
-        .container-fluid { padding: 2rem; }
-        .card, .form-control, .btn, .input-group-text, .list-group-item, .form-select { border-radius: 0 !important; }
-        .card { border: 1px solid #dee2e6; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+
+        .container-fluid {
+            padding: 2rem;
+        }
+
+        .card,
+        .form-control,
+        .btn,
+        .input-group-text,
+        .list-group-item,
+        .form-select {
+            border-radius: 0 !important;
+        }
+
+        .card {
+            border: 1px solid #dee2e6;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
         .card-header {
             background-color: #343a40;
             color: #fff;
             font-weight: 600;
             border-bottom: 0;
         }
-        .header-title { font-weight: 300; font-size: 2.5rem; }
-        .table-responsive { max-height: 55vh; }
-        .sticky-header { position: sticky; top: 0; z-index: 2; background: #f8f9fa; }
-        .nav-tabs .nav-link.active { font-weight: bold; background-color: #f8f9fa; border-bottom-color: #f8f9fa; }
-        .tab-content { border: 1px solid #dee2e6; border-top: 0; padding: 1.25rem; background-color: #fff; border-radius: 0 0 .375rem .375rem; }
-        .kpi-card h6 { color: #6c757d; font-weight: bold; }
-        .kpi-card h3 { font-weight: 300; }
+
+        .header-title {
+            font-weight: 300;
+            font-size: 2.5rem;
+        }
+
+        .table-responsive {
+            max-height: 55vh;
+        }
+
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            background: #f8f9fa;
+        }
+
+        .nav-tabs .nav-link.active {
+            font-weight: bold;
+            background-color: #f8f9fa;
+            border-bottom-color: #f8f9fa;
+        }
+
+        .tab-content {
+            border: 1px solid #dee2e6;
+            border-top: 0;
+            padding: 1.25rem;
+            background-color: #fff;
+            border-radius: 0 0 .375rem .375rem;
+        }
+
+        .kpi-card h6 {
+            color: #6c757d;
+            font-weight: bold;
+        }
+
+        .kpi-card h3 {
+            font-weight: 300;
+        }
     </style>
 </head>
 
@@ -40,7 +89,8 @@
     <div class="container-fluid">
         <header class="d-flex justify-content-between align-items-center mb-4">
             <h1 class="header-title">Bani Sales & GMV Dashboard</h1>
-            <button class="btn btn-danger" id="clearAllDataBtn"><i class="bi bi-trash3-fill me-1"></i> Clear All Data</button>
+            <button class="btn btn-danger" id="clearAllDataBtn"><i class="bi bi-trash3-fill me-1"></i> Clear All
+                Data</button>
         </header>
 
         <div class="mb-4">
@@ -48,11 +98,9 @@
                 <a href="https://akshatg102002.github.io/Myntra_GMV/" class="btn btn-success">
                     <i class="bi bi-graph-up-arrow me-1"></i> Sales & GMV Dashboard
                 </a>
-
                 <a href="https://akshatg102002.github.io/Bani_Real_Inv/" class="btn btn-secondary">
                     <i class="bi bi-houses-fill me-1"></i> Multi-Warehouse Inventory
                 </a>
-
                 <a href="https://akshatg102002.github.io/BaniChallan/" class="btn btn-secondary">
                     <i class="bi bi-receipt-cutoff me-1"></i> Challan & GRN ERP
                 </a>
@@ -60,47 +108,168 @@
         </div>
 
         <div class="card mb-4">
-            <div class="card-header"><h5 class="card-title mb-0">Manage Sales Reports</h5></div>
+            <div class="card-header">
+                <h5 class="card-title mb-0">Manage Sales Reports</h5>
+            </div>
             <div class="card-body">
                 <form id="uploadForm" class="row g-3 align-items-end">
-                    <div class="col-md-2"><label class="form-label" for="reportType">Report Type</label><select id="reportType" class="form-select"><option value="SJIT">SJIT</option><option value="PPMP">PPMP</option></select></div>
-                    <div class="col-md-4"><label class="form-label" for="csvFile">CSV File</label><input type="file" id="csvFile" accept=".csv" class="form-control" required></div>
-                    <div class="col-md-2"><label class="form-label" for="dateFrom">Date From</label><input type="date" id="dateFrom" class="form-control" required></div>
-                    <div class="col-md-2"><label class="form-label" for="dateTo">Date To</label><input type="date" id="dateTo" class="form-control" required></div>
-                    <div class="col-md-2"><button type="submit" id="submitBtn" class="btn btn-primary w-100"><i class="bi bi-cloud-arrow-up-fill me-1"></i> <span id="submitBtnText">Process Report</span></button></div>
+                    <div class="col-md-2"><label class="form-label" for="reportType">Report Type</label><select
+                            id="reportType" class="form-select">
+                            <option value="SJIT">SJIT</option>
+                            <option value="PPMP">PPMP</option>
+                        </select></div>
+                    <div class="col-md-4"><label class="form-label" for="csvFile">CSV File</label><input type="file"
+                            id="csvFile" accept=".csv" class="form-control" required></div>
+                    <div class="col-md-2"><label class="form-label" for="dateFrom">Date From</label><input type="date"
+                            id="dateFrom" class="form-control" required></div>
+                    <div class="col-md-2"><label class="form-label" for="dateTo">Date To</label><input type="date"
+                            id="dateTo" class="form-control" required></div>
+                    <div class="col-md-2"><button type="submit" id="submitBtn" class="btn btn-primary w-100"><i
+                                class="bi bi-cloud-arrow-up-fill me-1"></i> <span id="submitBtnText">Process
+                                Report</span></button></div>
                 </form>
-                <div id="replaceInfo" class="form-text text-primary mt-2 d-none"><i class="bi bi-info-circle-fill"></i> Select a new CSV file to replace the highlighted report.</div>
+                <div id="replaceInfo" class="form-text text-primary mt-2 d-none"><i class="bi bi-info-circle-fill"></i>
+                    Select a new CSV file to replace the highlighted report.</div>
             </div>
         </div>
 
         <div class="d-flex justify-content-between align-items-center mb-2">
             <h4 class="mb-0">Performance Overview</h4>
-            <button class="btn btn-success" id="downloadGmvReportBtn"><i class="bi bi-download me-1"></i> Download GMV Report</button>
+            <button class="btn btn-success" id="downloadGmvReportBtn"><i class="bi bi-download me-1"></i> Download GMV
+                Report</button>
         </div>
         <ul class="nav nav-tabs" id="kpiTab" role="tablist">
-            <li class="nav-item" role="presentation"><button class="nav-link active" id="overall-tab" data-bs-toggle="tab" data-bs-target="#overall-tab-pane" type="button" role="tab">📈 Overall</button></li>
-            <li class="nav-item" role="presentation"><button class="nav-link" id="sjit-tab" data-bs-toggle="tab" data-bs-target="#sjit-tab-pane" type="button" role="tab">📦 SJIT</button></li>
-            <li class="nav-item" role="presentation"><button class="nav-link" id="ppmp-tab" data-bs-toggle="tab" data-bs-target="#ppmp-tab-pane" type="button" role="tab">✅ PPMP</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link active" id="overall-tab"
+                    data-bs-toggle="tab" data-bs-target="#overall-tab-pane" type="button" role="tab">📈 Overall</button>
+            </li>
+            <li class="nav-item" role="presentation"><button class="nav-link" id="sjit-tab" data-bs-toggle="tab"
+                    data-bs-target="#sjit-tab-pane" type="button" role="tab">📦 SJIT</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link" id="ppmp-tab" data-bs-toggle="tab"
+                    data-bs-target="#ppmp-tab-pane" type="button" role="tab">✅ PPMP</button></li>
         </ul>
         <div class="tab-content" id="kpiTabContent">
             <div class="tab-pane fade show active" id="overall-tab-pane" role="tabpanel">
-                <div class="row gy-3"><div class="col"><div class="card kpi-card p-3 text-center shadow-sm"><h6><i class="bi bi-cash-coin"></i> Full GMV</h6><h3 id="overall_fullGmv">₹0</h3></div></div><div class="col"><div class="card kpi-card p-3 text-center shadow-sm"><h6><i class="bi bi-patch-check-fill"></i> Actual GMV (Net)</h6><h3 id="overall_actualGmv">₹0</h3></div></div><div class="col"><div class="card kpi-card p-3 text-center shadow-sm"><h6><i class="bi bi-receipt"></i> Total Orders</h6><h3 id="overall_totalOrders">0</h3></div></div><div class="col"><div class="card kpi-card p-3 text-center shadow-sm"><h6><i class="bi bi-box-seam"></i> Total Pcs Sold</h6><h3 id="overall_totalPcs">0</h3></div></div><div class="col"><div class="card kpi-card p-3 text-center shadow-sm"><h6><i class="bi bi-x-circle-fill"></i> Total Cancellations</h6><h3 id="overall_cancelCount">0</h3></div></div></div>
+                <div class="row gy-3">
+                    <div class="col">
+                        <div class="card kpi-card p-3 text-center shadow-sm">
+                            <h6><i class="bi bi-cash-coin"></i> Gross GMV</h6>
+                            <h3 id="overall_fullGmv">₹0</h3>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card kpi-card p-3 text-center shadow-sm">
+                            <h6><i class="bi bi-patch-check-fill"></i> Net GMV</h6>
+                            <h3 id="overall_actualGmv">₹0</h3>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card kpi-card p-3 text-center shadow-sm">
+                            <h6><i class="bi bi-receipt"></i> Total Orders</h6>
+                            <h3 id="overall_totalOrders">0</h3>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card kpi-card p-3 text-center shadow-sm">
+                            <h6><i class="bi bi-box-seam"></i> Total Pcs Sold</h6>
+                            <h3 id="overall_totalPcs">0</h3>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card kpi-card p-3 text-center shadow-sm">
+                            <h6><i class="bi bi-x-circle-fill"></i> Total Cancellations</h6>
+                            <h3 id="overall_cancelCount">0</h3>
+                        </div>
+                    </div>
+                </div>
             </div>
             <div class="tab-pane fade" id="sjit-tab-pane" role="tabpanel">
-                <div class="row gy-3"><div class="col"><div class="card kpi-card p-3 text-center shadow-sm"><h6><i class="bi bi-cash-coin"></i> Full GMV</h6><h3 id="sjit_fullGmv">₹0</h3></div></div><div class="col"><div class="card kpi-card p-3 text-center shadow-sm"><h6><i class="bi bi-patch-check-fill"></i> Actual GMV (Net)</h6><h3 id="sjit_actualGmv">₹0</h3></div></div><div class="col"><div class="card kpi-card p-3 text-center shadow-sm"><h6><i class="bi bi-receipt"></i> Total Orders</h6><h3 id="sjit_totalOrders">0</h3></div></div><div class="col"><div class="card kpi-card p-3 text-center shadow-sm"><h6><i class="bi bi-box-seam"></i> Pcs Sold</h6><h3 id="sjit_totalPcs">0</h3></div></div><div class="col"><div class="card kpi-card p-3 text-center shadow-sm"><h6><i class="bi bi-x-circle-fill"></i> Cancellations</h6><h3 id="sjit_cancelCount">0</h3></div></div></div>
+                <div class="row gy-3">
+                    <div class="col">
+                        <div class="card kpi-card p-3 text-center shadow-sm">
+                            <h6><i class="bi bi-cash-coin"></i> Full GMV</h6>
+                            <h3 id="sjit_fullGmv">₹0</h3>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card kpi-card p-3 text-center shadow-sm">
+                            <h6><i class="bi bi-patch-check-fill"></i> Actual GMV (Net)</h6>
+                            <h3 id="sjit_actualGmv">₹0</h3>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card kpi-card p-3 text-center shadow-sm">
+                            <h6><i class="bi bi-receipt"></i> Total Orders</h6>
+                            <h3 id="sjit_totalOrders">0</h3>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card kpi-card p-3 text-center shadow-sm">
+                            <h6><i class="bi bi-box-seam"></i> Pcs Sold</h6>
+                            <h3 id="sjit_totalPcs">0</h3>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card kpi-card p-3 text-center shadow-sm">
+                            <h6><i class="bi bi-x-circle-fill"></i> Cancellations</h6>
+                            <h3 id="sjit_cancelCount">0</h3>
+                        </div>
+                    </div>
+                </div>
             </div>
             <div class="tab-pane fade" id="ppmp-tab-pane" role="tabpanel">
-                <div class="row gy-3"><div class="col"><div class="card kpi-card p-3 text-center shadow-sm"><h6><i class="bi bi-cash-coin"></i> Full GMV</h6><h3 id="ppmp_fullGmv">₹0</h3></div></div><div class="col"><div class="card kpi-card p-3 text-center shadow-sm"><h6><i class="bi bi-patch-check-fill"></i> Actual GMV (Net)</h6><h3 id="ppmp_actualGmv">₹0</h3></div></div><div class="col"><div class="card kpi-card p-3 text-center shadow-sm"><h6><i class="bi bi-receipt"></i> Total Orders</h6><h3 id="ppmp_totalOrders">0</h3></div></div><div class="col"><div class="card kpi-card p-3 text-center shadow-sm"><h6><i class="bi bi-box-seam"></i> Pcs Sold</h6><h3 id="ppmp_totalPcs">0</h3></div></div><div class="col"><div class="card kpi-card p-3 text-center shadow-sm"><h6><i class="bi bi-x-circle-fill"></i> Cancellations</h6><h3 id="ppmp_cancelCount">0</h3></div></div></div>
+                <div class="row gy-3">
+                    <div class="col">
+                        <div class="card kpi-card p-3 text-center shadow-sm">
+                            <h6><i class="bi bi-cash-coin"></i> Full GMV</h6>
+                            <h3 id="ppmp_fullGmv">₹0</h3>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card kpi-card p-3 text-center shadow-sm">
+                            <h6><i class="bi bi-patch-check-fill"></i> Actual GMV (Net)</h6>
+                            <h3 id="ppmp_actualGmv">₹0</h3>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card kpi-card p-3 text-center shadow-sm">
+                            <h6><i class="bi bi-receipt"></i> Total Orders</h6>
+                            <h3 id="ppmp_totalOrders">0</h3>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card kpi-card p-3 text-center shadow-sm">
+                            <h6><i class="bi bi-box-seam"></i> Pcs Sold</h6>
+                            <h3 id="ppmp_totalPcs">0</h3>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card kpi-card p-3 text-center shadow-sm">
+                            <h6><i class="bi bi-x-circle-fill"></i> Cancellations</h6>
+                            <h3 id="ppmp_cancelCount">0</h3>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
 
         <div class="row g-4 my-4">
             <div class="col-lg-7">
                 <div class="card h-100">
-                    <div class="card-header"><h5 class="card-title mb-0"><i class="bi bi-tags-fill me-2"></i>SKU Performance (Combined)</h5></div>
+                    <div class="card-header">
+                        <h5 class="card-title mb-0"><i class="bi bi-tags-fill me-2"></i>SKU Performance (Combined)</h5>
+                    </div>
                     <div class="table-responsive">
                         <table class="table table-striped table-sm mb-0" id="skuPerformanceTable">
-                            <thead class="sticky-header"><tr><th>Local SKU</th><th>Style ID</th><th>Pcs Sold</th><th>Pcs Cancelled</th><th>Full GMV</th><th>Actual GMV</th></tr></thead>
+                            <thead class="sticky-header">
+                                <tr>
+                                    <th>Local SKU</th>
+                                    <th>Style ID</th>
+                                    <th>Pcs Sold</th>
+                                    <th>Pcs Cancelled</th>
+                                    <th>Full GMV</th>
+                                    <th>Actual GMV</th>
+                                </tr>
+                            </thead>
                             <tbody></tbody>
                         </table>
                     </div>
@@ -108,10 +277,18 @@
             </div>
             <div class="col-lg-5">
                 <div class="card h-100">
-                    <div class="card-header"><h5 class="card-title mb-0"><i class="bi bi-exclamation-triangle-fill me-2"></i>Cancellation Reason Analysis</h5></div>
+                    <div class="card-header">
+                        <h5 class="card-title mb-0"><i class="bi bi-exclamation-triangle-fill me-2"></i>Cancellation
+                            Reason Analysis</h5>
+                    </div>
                     <div class="table-responsive">
                         <table class="table table-striped table-sm mb-0" id="cancelAnalysisTable">
-                            <thead class="sticky-header"><tr><th>Reason</th><th>Count</th></tr></thead>
+                            <thead class="sticky-header">
+                                <tr>
+                                    <th>Reason</th>
+                                    <th>Count</th>
+                                </tr>
+                            </thead>
                             <tbody></tbody>
                         </table>
                     </div>
@@ -120,19 +297,32 @@
         </div>
 
         <div class="card mb-4">
-            <div class="card-header"><h5 class="card-title mb-0"><i class="bi bi-file-earmark-spreadsheet-fill me-2"></i>Uploaded Reports Registry</h5></div>
+            <div class="card-header">
+                <h5 class="card-title mb-0"><i class="bi bi-file-earmark-spreadsheet-fill me-2"></i>Uploaded Reports
+                    Registry</h5>
+            </div>
             <div class="card-body">
                 <table class="table table-bordered table-sm mb-0" id="uploadedReportsTable">
-                    <thead class="table-light"><tr><th>#</th><th>Type</th><th>File</th><th>From</th><th>To</th><th>Actions</th></tr></thead>
+                    <thead class="table-light">
+                        <tr>
+                            <th>#</th>
+                            <th>Type</th>
+                            <th>File</th>
+                            <th>From</th>
+                            <th>To</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
                     <tbody></tbody>
                 </table>
             </div>
         </div>
     </div>
-    
+
     <div class="toast-container position-fixed bottom-0 end-0 p-3">
         <div id="appToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
-            <div class="toast-header"><strong class="me-auto" id="toastTitle"></strong><button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button></div>
+            <div class="toast-header"><strong class="me-auto" id="toastTitle"></strong><button type="button"
+                    class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button></div>
             <div class="toast-body" id="toastBody"></div>
         </div>
     </div>
@@ -140,10 +330,11 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         // --- GLOBAL STATE ---
+        const APP_VERSION = '1.3'; // Version to track logic changes
         let sjitData = [], ppmpData = [], uploadedReports = [], masterSkuMap = new Map(), replaceId = null;
 
         // --- DOM Event Listeners ---
-        document.addEventListener('DOMContentLoaded', () => {
+        document.addEventListener('DOMContentLoaded', function () {
             document.getElementById('dateFrom').value = today();
             document.getElementById('dateTo').value = today();
             document.getElementById('uploadForm').addEventListener('submit', handleFormSubmit);
@@ -158,20 +349,18 @@
         async function loadMasterSkuFile() {
             try {
                 const response = await fetch('AK.csv');
-                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                if (!response.ok) throw new Error('HTTP error! status: ' + response.status);
                 const csvText = await response.text();
-                
-                // **CORRECTED**: Added a flexible header transformer to read AK.csv correctly.
+
                 const masterData = Papa.parse(csvText, {
                     header: true,
                     skipEmptyLines: true,
-                    transformHeader: h => h.toLowerCase().trim().replace(/\s+/g, '_') // E.g., "Myntra Style ID" becomes "myntra_style_id"
+                    transformHeader: function (h) { return h.toLowerCase().trim().replace(/\s+/g, '_') }
                 }).data;
 
                 masterSkuMap.clear();
-                
-                // **CORRECTED**: Now uses the transformed, lowercase headers to find your columns.
-                masterData.forEach(row => {
+
+                masterData.forEach(function (row) {
                     const localSku = row.local_sku;
                     const myntraSku = row.myntra_sku;
                     const styleId = row.myntra_style_id;
@@ -179,8 +368,8 @@
                         masterSkuMap.set(myntraSku.trim(), { local: localSku.trim(), styleId: (styleId || '').trim() });
                     }
                 });
-                if(masterSkuMap.size > 0) {
-                   showToast('Success', `Successfully loaded ${masterSkuMap.size} SKU mappings from AK.csv.`, 'success');
+                if (masterSkuMap.size > 0) {
+                    showToast('Success', 'Successfully loaded ' + masterSkuMap.size + ' SKU mappings from AK.csv.', 'success');
                 } else {
                     throw new Error("No valid mappings found in AK.csv. Check column names.")
                 }
@@ -190,19 +379,21 @@
             }
         }
 
-        const normalize = (row) => {
+        const normalize = function (row) {
             const myntraSku = (row['seller sku code'] || '').trim();
             const mapping = masterSkuMap.get(myntraSku) || { local: myntraSku, styleId: 'N/A' };
-            const isCancelled = row['cancellation reason id fk'] && String(row['cancellation reason id fk']).trim() !== '';
-            
+
+            // **FINAL LOGIC**: An order is considered cancelled ONLY if its status is 'F'. All other reasons are ignored.
+            const isCancelled = row['order status'] && String(row['order status']).trim().toUpperCase() === 'F';
+
             return {
                 myntra_sku: myntraSku,
-                local_sku: mapping.local, // This is your Local_SKU
-                style_id: mapping.styleId, // This is your Style ID
+                local_sku: mapping.local,
+                style_id: mapping.styleId,
                 final_amount: +row['final amount'] || 0,
                 order_date: normalizeDate(row['created on'] || row['order date']),
                 is_cancelled: isCancelled,
-                cancel_reason: isCancelled ? ((row['cancellation reason'] && String(row['cancellation reason']).trim()) || 'Reason not specified') : ''
+                cancel_reason: isCancelled ? 'Failed Order (Status F)' : '' // The only possible cancellation reason now.
             };
         };
 
@@ -214,16 +405,16 @@
 
         function calculateAndRenderKPIs() {
             // SJIT Calcs
-            const sjitFullGmv = sjitData.reduce((s, r) => s + r.final_amount, 0);
-            const sjitSuccessful = sjitData.filter(r => !r.is_cancelled);
-            const sjitActualGmv = sjitSuccessful.reduce((s, r) => s + r.final_amount, 0);
+            const sjitFullGmv = sjitData.reduce(function (s, r) { return s + r.final_amount; }, 0);
+            const sjitSuccessful = sjitData.filter(function (r) { return !r.is_cancelled; });
+            const sjitActualGmv = sjitSuccessful.reduce(function (s, r) { return s + r.final_amount; }, 0);
             const sjitCancelCount = sjitData.length - sjitSuccessful.length;
             updateKpiCard('sjit', sjitFullGmv, sjitActualGmv, sjitData.length, sjitSuccessful.length, sjitCancelCount);
 
             // PPMP Calcs
-            const ppmpFullGmv = ppmpData.reduce((s, r) => s + r.final_amount, 0);
-            const ppmpSuccessful = ppmpData.filter(r => !r.is_cancelled);
-            const ppmpActualGmv = ppmpSuccessful.reduce((s, r) => s + r.final_amount, 0);
+            const ppmpFullGmv = ppmpData.reduce(function (s, r) { return s + r.final_amount; }, 0);
+            const ppmpSuccessful = ppmpData.filter(function (r) { return !r.is_cancelled; });
+            const ppmpActualGmv = ppmpSuccessful.reduce(function (s, r) { return s + r.final_amount; }, 0);
             const ppmpCancelCount = ppmpData.length - ppmpSuccessful.length;
             updateKpiCard('ppmp', ppmpFullGmv, ppmpActualGmv, ppmpData.length, ppmpSuccessful.length, ppmpCancelCount);
 
@@ -232,13 +423,13 @@
 
             renderAnalysisTables();
         }
-        
+
         function renderAnalysisTables() {
-            const allData = [...sjitData, ...ppmpData];
+            const allData = [].concat(sjitData, ppmpData);
             const skuPerf = new Map();
             const cancelReasons = {};
 
-            allData.forEach(r => {
+            allData.forEach(function (r) {
                 if (!skuPerf.has(r.local_sku)) {
                     skuPerf.set(r.local_sku, { style_id: r.style_id, sold: 0, cancelled: 0, fullGmv: 0, actualGmv: 0 });
                 }
@@ -246,7 +437,7 @@
                 record.fullGmv += r.final_amount;
                 if (r.is_cancelled) {
                     record.cancelled++;
-                    if(cancelReasons[r.cancel_reason]) cancelReasons[r.cancel_reason]++; else cancelReasons[r.cancel_reason] = 1;
+                    if (cancelReasons[r.cancel_reason]) cancelReasons[r.cancel_reason]++; else cancelReasons[r.cancel_reason] = 1;
                 } else {
                     record.sold++;
                     record.actualGmv += r.final_amount;
@@ -254,26 +445,33 @@
             });
 
             const skuTbody = document.querySelector('#skuPerformanceTable tbody');
-            const sortedSkus = [...skuPerf.entries()].sort((a, b) => b[1].sold - a[1].sold);
-            skuTbody.innerHTML = sortedSkus.map(([localSku, data]) => `<tr><td>${localSku}</td><td>${data.style_id}</td><td>${data.sold}</td><td>${data.cancelled}</td><td>${formatCurrency(data.fullGmv)}</td><td>${formatCurrency(data.actualGmv)}</td></tr>`).join('');
+            const sortedSkus = Array.from(skuPerf.entries()).sort(function (a, b) { return b[1].sold - a[1].sold; });
+            skuTbody.innerHTML = sortedSkus.map(function ([localSku, data]) {
+                return '<tr><td>' + localSku + '</td><td>' + data.style_id + '</td><td>' + data.sold + '</td><td>' + data.cancelled + '</td><td>' + formatCurrency(data.fullGmv) + '</td><td>' + formatCurrency(data.actualGmv) + '</td></tr>';
+            }).join('');
 
             const cancelTbody = document.querySelector('#cancelAnalysisTable tbody');
-            const sortedReasons = Object.entries(cancelReasons).sort((a, b) => b[1] - a[1]);
-            cancelTbody.innerHTML = sortedReasons.map(([reason, count]) => `<tr><td>${reason}</td><td>${count}</td></tr>`).join('');
+            const sortedReasons = Object.entries(cancelReasons).sort(function (a, b) { return b[1] - a[1]; });
+            cancelTbody.innerHTML = sortedReasons.map(function ([reason, count]) {
+                return '<tr><td>' + reason + '</td><td>' + count + '</td></tr>';
+            }).join('');
         }
 
         function renderUploads() {
             const tbody = document.querySelector('#uploadedReportsTable tbody');
-            tbody.innerHTML = uploadedReports.map((u, i) => `
-            <tr class="${u.id === replaceId ? 'table-warning' : ''}">
-                <td>${i + 1}</td>
-                <td><span class="badge bg-${u.type === 'SJIT' ? 'info text-dark' : 'success'}">${u.type}</span></td>
-                <td>${u.name}</td><td>${u.from}</td><td>${u.to}</td>
-                <td>
-                    <button class="btn btn-sm btn-outline-primary" onclick="prepareReplace(${i})" title="Replace"><i class="bi bi-arrow-repeat"></i></button>
-                    <button class="btn btn-sm btn-outline-danger ms-1" onclick="deleteReport(${i})" title="Delete"><i class="bi bi-trash"></i></button>
-                </td>
-            </tr>`).join('');
+            tbody.innerHTML = uploadedReports.map(function (u, i) {
+                return (
+                    '<tr class="' + (u.id === replaceId ? 'table-warning' : '') + '">' +
+                    '<td>' + (i + 1) + '</td>' +
+                    '<td><span class="badge bg-' + (u.type === 'SJIT' ? 'info text-dark' : 'success') + '">' + u.type + '</span></td>' +
+                    '<td>' + u.name + '</td><td>' + u.from + '</td><td>' + u.to + '</td>' +
+                    '<td>' +
+                    '<button class="btn btn-sm btn-outline-primary" onclick="prepareReplace(' + i + ')" title="Replace"><i class="bi bi-arrow-repeat"></i></button>' +
+                    '<button class="btn btn-sm btn-outline-danger ms-1" onclick="deleteReport(' + i + ')" title="Delete"><i class="bi bi-trash"></i></button>' +
+                    '</td>' +
+                    '</tr>'
+                );
+            }).join('');
         }
 
         // --- FORM & FILE HANDLING ---
@@ -285,7 +483,7 @@
             }
             const fileEl = document.getElementById('csvFile');
             if (!fileEl.files.length) return showToast('Error', 'Please choose a CSV file to upload.', 'danger');
-            
+
             const type = document.getElementById('reportType').value;
             const from = document.getElementById('dateFrom').value;
             const to = document.getElementById('dateTo').value;
@@ -294,19 +492,19 @@
             setSubmitButtonState(true);
 
             Papa.parse(file, {
-                header: true, skipEmptyLines: true, transformHeader: h => h.toLowerCase().trim(),
-                complete: (results) => processParsedData(results.data, type, from, to, file.name),
-                error: (err) => {
-                    showToast('File Parse Error', `Error parsing CSV: ${err.message}`, 'danger');
+                header: true, skipEmptyLines: true, transformHeader: function (h) { return h.toLowerCase().trim(); },
+                complete: function (results) { processParsedData(results.data, type, from, to, file.name) },
+                error: function (err) {
+                    showToast('File Parse Error', 'Error parsing CSV: ' + err.message, 'danger');
                     setSubmitButtonState(false);
                 }
             });
         }
-        
+
         function processParsedData(rows, type, from, to, fileName) {
             const newId = Date.now();
-            const payload = rows.map(r => ({ ...normalize(r), reportId: newId }))
-                                .filter(r => r.order_date >= from && r.order_date <= to);
+            const payload = rows.map(function (r) { return { ...normalize(r), reportId: newId } })
+                .filter(function (r) { return r.order_date >= from && r.order_date <= to });
 
             if (payload.length === 0) {
                 showToast('No Data', 'No valid data found for the selected date range in this file.', 'info');
@@ -315,39 +513,39 @@
             }
 
             if (replaceId) {
-                const oldReportIndex = uploadedReports.findIndex(r => r.id === replaceId);
+                const oldReportIndex = uploadedReports.findIndex(function (r) { return r.id === replaceId });
                 if (oldReportIndex !== -1) {
                     const oldReport = uploadedReports.splice(oldReportIndex, 1)[0];
-                    if (oldReport.type === 'SJIT') sjitData = sjitData.filter(row => row.reportId !== oldReport.id);
-                    else ppmpData = ppmpData.filter(row => row.reportId !== oldReport.id);
+                    if (oldReport.type === 'SJIT') sjitData = sjitData.filter(function (row) { return row.reportId !== oldReport.id });
+                    else ppmpData = ppmpData.filter(function (row) { return row.reportId !== oldReport.id });
                 }
             }
-            
+
             if (type === 'SJIT') sjitData.push(...payload);
             else ppmpData.push(...payload);
 
             uploadedReports.push({ id: newId, type, name: fileName, from, to });
-            
+
             saveState();
             refreshAllUI();
             resetForm();
-            showToast('Success', `Successfully processed and added ${payload.length} records from ${fileName}.`, 'success');
+            showToast('Success', 'Successfully processed and added ' + payload.length + ' records from ' + fileName + '.', 'success');
         }
 
         // --- CRUD ACTIONS & STATE MANAGEMENT ---
         function deleteReport(idx) {
             const report = uploadedReports[idx];
-            if (!confirm(`Are you sure you want to delete the report "${report.name}"? This cannot be undone.`)) return;
-            
+            if (!confirm('Are you sure you want to delete the report "' + report.name + '"? This cannot be undone.')) return;
+
             uploadedReports.splice(idx, 1);
-            if (report.type === 'SJIT') sjitData = sjitData.filter(row => row.reportId !== report.id);
-            else ppmpData = ppmpData.filter(row => row.reportId !== report.id);
-            
+            if (report.type === 'SJIT') sjitData = sjitData.filter(function (row) { return row.reportId !== report.id });
+            else ppmpData = ppmpData.filter(function (row) { return row.reportId !== report.id });
+
             saveState();
             refreshAllUI();
-            showToast('Report Deleted', `"${report.name}" has been removed.`, 'info');
+            showToast('Report Deleted', '"' + report.name + '" has been removed.', 'info');
         }
-        
+
         function prepareReplace(idx) {
             const u = uploadedReports[idx];
             replaceId = u.id;
@@ -363,6 +561,7 @@
         function clearAllData() {
             if (confirm('DANGER! This will delete all uploaded reports and data permanently. Are you absolutely sure?')) {
                 localStorage.clear();
+                localStorage.setItem('myntra_appVersion', APP_VERSION); // Keep the version after clearing
                 sjitData = []; ppmpData = []; uploadedReports = [];
                 refreshAllUI();
                 showToast('Data Cleared', 'All reports and data have been permanently deleted.', 'success');
@@ -373,21 +572,28 @@
             localStorage.setItem('myntra_sjitData', JSON.stringify(sjitData));
             localStorage.setItem('myntra_ppmpData', JSON.stringify(ppmpData));
             localStorage.setItem('myntra_uploadedReports', JSON.stringify(uploadedReports));
+            localStorage.setItem('myntra_appVersion', APP_VERSION);
         }
 
         function loadState() {
+            const storedVersion = localStorage.getItem('myntra_appVersion');
+            if (storedVersion !== APP_VERSION) {
+                localStorage.clear();
+                localStorage.setItem('myntra_appVersion', APP_VERSION);
+                showToast('Update Applied', 'Calculation logic updated. Old data cleared for accuracy.', 'info');
+            }
             sjitData = JSON.parse(localStorage.getItem('myntra_sjitData')) || [];
             ppmpData = JSON.parse(localStorage.getItem('myntra_ppmpData')) || [];
             uploadedReports = JSON.parse(localStorage.getItem('myntra_uploadedReports')) || [];
         }
-        
+
         // --- REPORT DOWNLOAD ---
         function downloadGmvReport() {
-            const allData = [...sjitData, ...ppmpData];
+            const allData = [].concat(sjitData, ppmpData);
             if (allData.length === 0) return showToast('Info', 'No data available to generate a report.', 'info');
-            
+
             const skuAnalysis = new Map();
-            allData.forEach(r => {
+            allData.forEach(function (r) {
                 if (!skuAnalysis.has(r.local_sku)) {
                     skuAnalysis.set(r.local_sku, {
                         style_id: r.style_id, orders: 0, cancelled_count: 0, sold_count: 0,
@@ -405,21 +611,26 @@
             });
 
             let csvContent = "BANI WOMEN GMV ANALYSIS REPORT\n\nOVERALL SUMMARY\n";
-            const totals = [...skuAnalysis.values()].reduce((acc, val) => ({
-                full: acc.full + val.full_gmv, net: acc.net + val.net_gmv, cancelled: acc.cancelled + val.cancelled_gmv,
-                orders: acc.orders + val.orders, sold: acc.sold + val.sold_count, cancelledCount: acc.cancelledCount + val.cancelled_count
-            }), { full: 0, net: 0, cancelled: 0, orders: 0, sold: 0, cancelledCount: 0 });
-            
-            csvContent += `Full GMV (All Orders),${totals.full.toFixed(2)}\nNet GMV (Successful Orders),${totals.net.toFixed(2)}\n`;
-            csvContent += `Cancelled GMV,${totals.cancelled.toFixed(2)}\nTotal Orders,${totals.orders}\n`;
-            csvContent += `Total Pieces Sold,${totals.sold}\nTotal Pieces Cancelled,${totals.cancelledCount}\n\nPER-SKU BREAKDOWN\n`;
-            
+            const totals = Array.from(skuAnalysis.values()).reduce(function (acc, val) {
+                return {
+                    full: acc.full + val.full_gmv, net: acc.net + val.net_gmv, cancelled: acc.cancelled + val.cancelled_gmv,
+                    orders: acc.orders + val.orders, sold: acc.sold + val.sold_count, cancelledCount: acc.cancelledCount + val.cancelled_count
+                };
+            }, { full: 0, net: 0, cancelled: 0, orders: 0, sold: 0, cancelledCount: 0 });
+
+            csvContent += 'Full GMV (All Orders),' + totals.full.toFixed(2) + '\n';
+            csvContent += 'Net GMV (Successful Orders),' + totals.net.toFixed(2) + '\n';
+            csvContent += 'Cancelled GMV,' + totals.cancelled.toFixed(2) + '\n';
+            csvContent += 'Total Orders,' + totals.orders + '\n';
+            csvContent += 'Total Pieces Sold,' + totals.sold + '\n';
+            csvContent += 'Total Pieces Cancelled,' + totals.cancelledCount + '\n\nPER-SKU BREAKDOWN\n';
+
             const headers = ["Local SKU", "Style ID", "Total Orders", "Pieces Sold", "Pieces Cancelled", "Full GMV", "Net GMV", "Cancelled GMV", "Cancellation Reasons (Count)"];
             csvContent += headers.join(',') + '\n';
 
-            [...skuAnalysis.entries()].sort().forEach(([localSku, data]) => {
-                const reasonsStr = Object.entries(data.reasons).map(([r, c]) => `${r} (${c})`).join('; ');
-                const row = [ localSku, data.style_id, data.orders, data.sold_count, data.cancelled_count, data.full_gmv.toFixed(2), data.net_gmv.toFixed(2), data.cancelled_gmv.toFixed(2), `"${reasonsStr}"` ];
+            Array.from(skuAnalysis.entries()).sort().forEach(function ([localSku, data]) {
+                const reasonsStr = Object.entries(data.reasons).map(function ([r, c]) { return `${r} (${c})` }).join('; ');
+                const row = [localSku, data.style_id, data.orders, data.sold_count, data.cancelled_count, data.full_gmv.toFixed(2), data.net_gmv.toFixed(2), data.cancelled_gmv.toFixed(2), '"' + reasonsStr + '"'];
                 csvContent += row.join(',') + '\n';
             });
 
@@ -427,7 +638,7 @@
             const link = document.createElement("a");
             const url = URL.createObjectURL(blob);
             link.setAttribute("href", url);
-            link.setAttribute("download", `Bani_GMV_Report_${today()}.csv`);
+            link.setAttribute("download", 'Bani_GMV_Report_' + today() + '.csv');
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
@@ -435,27 +646,27 @@
         }
 
         // --- HELPERS ---
-        const formatCurrency = (n) => '₹' + n.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        const today = () => new Date().toISOString().slice(0, 10);
-        const normalizeDate = (dateStr) => {
+        const formatCurrency = function (n) { return '₹' + n.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+        const today = function () { return new Date().toISOString().slice(0, 10); };
+        const normalizeDate = function (dateStr) {
             if (!dateStr) return '';
             const parts = dateStr.split(' ')[0].split('-');
             if (parts.length === 3 && parts[2] && parts[2].length === 4) return `${parts[2]}-${parts[1]}-${parts[0]}`;
             return dateStr.split(' ')[0];
         };
-        const showToast = (title, body, type = 'success') => {
+        const showToast = function (title, body, type = 'success') {
             const toastEl = document.getElementById('appToast'), toastTitleEl = document.getElementById('toastTitle'), toastBodyEl = document.getElementById('toastBody'), toastHeader = toastEl.querySelector('.toast-header');
             toastTitleEl.textContent = title; toastBodyEl.innerHTML = body;
-            toastHeader.className = `toast-header bg-${type} text-white`;
-            if (type === 'info') toastHeader.className = `toast-header bg-info text-dark`;
+            toastHeader.className = 'toast-header bg-' + type + ' text-white';
+            if (type === 'info') toastHeader.className = 'toast-header bg-info text-dark';
             new bootstrap.Toast(toastEl).show();
         };
-        const setSubmitButtonState = (isProcessing) => {
+        const setSubmitButtonState = function (isProcessing) {
             const btn = document.getElementById('submitBtn'), text = document.getElementById('submitBtnText');
             btn.disabled = isProcessing;
             text.textContent = isProcessing ? 'Processing...' : 'Process Report';
         };
-        const resetForm = () => {
+        const resetForm = function () {
             document.getElementById('uploadForm').reset();
             document.getElementById('dateFrom').value = today();
             document.getElementById('dateTo').value = today();
@@ -467,7 +678,7 @@
             }
             setSubmitButtonState(false);
         };
-        const updateKpiCard = (prefix, fullGmv, actualGmv, totalOrders, totalPcs, cancelCount) => {
+        const updateKpiCard = function (prefix, fullGmv, actualGmv, totalOrders, totalPcs, cancelCount) {
             document.getElementById(`${prefix}_fullGmv`).textContent = formatCurrency(fullGmv);
             document.getElementById(`${prefix}_actualGmv`).textContent = formatCurrency(actualGmv);
             document.getElementById(`${prefix}_totalOrders`).textContent = totalOrders;
